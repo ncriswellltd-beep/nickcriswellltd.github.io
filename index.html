@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nick [Lastname] — Coaching & Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F9F7F4;
+      --warm-white: #FDFCFB;
+      --stone: #E8E4DF;
+      --mid: #C4BDB5;
+      --dark: #2C2825;
+      --muted: #7A736C;
+      --accent: #9E8B7A;
+      --line: rgba(44,40,37,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--warm-white);
+      color: var(--dark);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 60px;
+      background: rgba(253,252,251,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--dark); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 60px 80px;
+      gap: 80px;
+    }
+
+    .hero-text { max-width: 520px; }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.1s forwards;
+    }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--dark);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.25s forwards;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 36px;
+      background: var(--dark);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: background 0.25s, transform 0.2s;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.55s forwards;
+    }
+
+    .hero-cta:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hero-cta-arrow {
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .hero-cta:hover .hero-cta-arrow { transform: translateX(4px); }
+
+    .hero-visual {
+      position: relative;
+      height: 580px;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 0.6s forwards;
+    }
+
+    .hero-card-main {
+      position: absolute;
+      top: 0; right: 0;
+      width: 85%;
+      height: 460px;
+      background: var(--stone);
+      overflow: hidden;
+    }
+
+    .hero-card-main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--mid) 100%);
+      opacity: 0.6;
+    }
+
+    .hero-card-accent {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 55%;
+      height: 200px;
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 32px;
+    }
+
+    .hero-card-accent-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 8px;
+    }
+
+    .hero-card-accent-stat {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    .hero-card-accent-desc {
+      font-size: 0.78rem;
+      color: var(--mid);
+      margin-top: 6px;
+    }
+
+    /* ─── DIVIDER ─── */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--line);
+      margin: 0 60px;
+      width: calc(100% - 120px);
+    }
+
+    /* ─── SERVICES ─── */
+    .services {
+      padding: 120px 60px;
+      background: var(--warm-white);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 80px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--dark);
+    }
+
+    .section-title em { font-style: italic; color: var(--accent); }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 300px;
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .service-card {
+      background: var(--warm-white);
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover { background: var(--cream); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      color: var(--mid);
+      letter-spacing: 0.1em;
+      margin-bottom: 36px;
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 24px;
+      opacity: 0.6;
+    }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .service-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* ─── ABOUT ─── */
+    .about {
+      padding: 120px 60px;
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 500px;
+    }
+
+    .about-block-main {
+      position: absolute;
+      top: 0; left: 0;
+      width: 80%;
+      height: 400px;
+      background: var(--stone);
+    }
+
+    .about-block-accent {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 50%;
+      height: 180px;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .about-block-accent-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    .about-block-accent-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    .about-content {}
+
+    .about-body {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+
+    .about-body strong {
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .about-values {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-value {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-value-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .about-value-text {
+      font-size: 0.85rem;
+      color: var(--dark);
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── PROCESS ─── */
+    .process {
+      padding: 120px 60px;
+      background: var(--warm-white);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 60px;
+      margin-top: 80px;
+    }
+
+    .process-step { position: relative; }
+
+    .process-step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .process-step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .process-step-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .process-step-line {
+      position: absolute;
+      top: 40px; right: -30px;
+      width: 60px;
+      height: 1px;
+      background: var(--stone);
+    }
+
+    .process-step:last-child .process-step-line { display: none; }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      padding: 120px 60px;
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .contact-left {}
+
+    .contact-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .contact-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 32px;
+    }
+
+    .contact-title em { font-style: italic; color: var(--accent); }
+
+    .contact-desc {
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .contact-right {}
+
+    .contact-form { display: flex; flex-direction: column; gap: 20px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+
+    .form-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    .form-input,
+    .form-textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--cream);
+      padding: 14px 18px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.25s;
+      width: 100%;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: rgba(196,189,181,0.4); }
+
+    .form-input:focus,
+    .form-textarea:focus { border-color: var(--accent); }
+
+    .form-textarea { resize: vertical; min-height: 120px; }
+
+    .form-submit {
+      padding: 16px 36px;
+      background: var(--accent);
+      color: var(--cream);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      align-self: flex-start;
+    }
+
+    .form-submit:hover {
+      background: var(--cream);
+      color: var(--dark);
+      transform: translateY(-1px);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 32px 60px;
+      background: var(--dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--mid); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 28px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 100px 28px 60px; gap: 48px; }
+      .hero-visual { height: 320px; }
+      .hero-card-main { height: 260px; }
+      .services { padding: 80px 28px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .section-desc { text-align: left; max-width: 100%; }
+      .about { grid-template-columns: 1fr; padding: 80px 28px; gap: 48px; }
+      .about-visual { height: 280px; }
+      .process { padding: 80px 28px; }
+      .process-steps { grid-template-columns: 1fr; gap: 40px; }
+      .process-step-line { display: none; }
+      .contact { grid-template-columns: 1fr; padding: 80px 28px; gap: 48px; }
+      footer { flex-direction: column; gap: 16px; padding: 24px 28px; }
+      .footer-links { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Nick [Lastname]</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Coaching & Consulting</p>
+      <h1 class="hero-headline">
+        Clarity that<br/><em>moves you</em><br/>forward.
+      </h1>
+      <p class="hero-sub">
+        Personalized coaching and strategic consulting to help you unlock your potential, build momentum, and achieve results that matter.
+      </p>
+      <a href="#contact" class="hero-cta">
+        Work With Me <span class="hero-cta-arrow">→</span>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-main"></div>
+      <div class="hero-card-accent">
+        <span class="hero-card-accent-label">Clients Served</span>
+        <span class="hero-card-accent-stat">50+</span>
+        <span class="hero-card-accent-desc">Across coaching & consulting</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-eyebrow">What I Offer</p>
+        <h2 class="section-title">Services built<br/>for <em>real results.</em></h2>
+      </div>
+      <p class="section-desc">Every engagement is tailored to where you are and where you want to go.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <p class="service-number">01</p>
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="#2C2825" stroke-width="1.5"/>
+          <circle cx="20" cy="16" r="5" stroke="#2C2825" stroke-width="1.5"/>
+          <path d="M10 34c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#2C2825" stroke-width="1.5"/>
+        </svg>
+        <h3 class="service-name">1:1 Coaching Sessions</h3>
+        <p class="service-desc">Dedicated one-on-one sessions focused entirely on your goals, challenges, and growth trajectory.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-number">02</p>
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="16" r="5" stroke="#2C2825" stroke-width="1.5"/>
+          <circle cx="26" cy="16" r="5" stroke="#2C2825" stroke-width="1.5"/>
+          <path d="M4 34c0-5.523 4.477-10 10-10h12c5.523 0 10 4.477 10 10" stroke="#2C2825" stroke-width="1.5"/>
+        </svg>
+        <h3 class="service-name">Group Coaching</h3>
+        <p class="service-desc">Collaborative group sessions that harness collective energy, shared learning, and peer accountability.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-number">03</p>
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="8" width="28" height="24" rx="1" stroke="#2C2825" stroke-width="1.5"/>
+          <path d="M14 20h12M14 26h8M14 14h12" stroke="#2C2825" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3 class="service-name">Business Consulting</h3>
+        <p class="service-desc">Strategic advisory for business owners and professionals navigating growth, change, and new opportunities.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-number">04</p>
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 8v4M20 28v4M8 20h4M28 20h4" stroke="#2C2825" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="8" stroke="#2C2825" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="2" fill="#2C2825"/>
+        </svg>
+        <h3 class="service-name">Speaking & Workshops</h3>
+        <p class="service-desc">Engaging keynotes and workshops that inspire teams and organizations to think, act, and lead differently.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-visual reveal">
+      <div class="about-block-main"></div>
+      <div class="about-block-accent">
+        <span class="about-block-accent-num">10+</span>
+        <span class="about-block-accent-label">Years Experience</span>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <p class="section-eyebrow">About</p>
+      <h2 class="section-title" style="margin-bottom:32px;">A coach who's<br/><em>been there.</em></h2>
+      <p class="about-body">
+        I work with individuals and teams who are ready to stop spinning their wheels and start moving with intention. My approach blends <strong>strategic thinking with practical execution</strong> — because insight without action is just information.
+      </p>
+      <p class="about-body">
+        Whether you're navigating a career pivot, scaling a business, or simply trying to get clearer on what you actually want — I help you build the clarity and confidence to go get it.
+      </p>
+      <div class="about-values">
+        <div class="about-value">
+          <div class="about-value-dot"></div>
+          <span class="about-value-text">Results-driven, not just reflective</span>
+        </div>
+        <div class="about-value">
+          <div class="about-value-dot"></div>
+          <span class="about-value-text">Direct, honest, and in your corner</span>
+        </div>
+        <div class="about-value">
+          <div class="about-value-dot"></div>
+          <span class="about-value-text">Systems and strategy that actually stick</span>
+        </div>
+        <div class="about-value">
+          <div class="about-value-dot"></div>
+          <span class="about-value-text">Tailored to you — not a template</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="reveal">
+      <p class="section-eyebrow">How It Works</p>
+      <h2 class="section-title">Simple.<br/><em>Intentional.</em> Effective.</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="process-step-num">01</div>
+        <div class="process-step-line"></div>
+        <h3 class="process-step-title">Discovery Call</h3>
+        <p class="process-step-desc">We start with a free conversation to understand where you are, where you want to go, and whether we're a good fit to work together.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-step-num">02</div>
+        <div class="process-step-line"></div>
+        <h3 class="process-step-title">Custom Plan</h3>
+        <p class="process-step-desc">Together we build a focused engagement plan around your specific goals, timeline, and the type of support that works best for you.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-step-num">03</div>
+        <div class="process-step-line"></div>
+        <h3 class="process-step-title">Execute & Grow</h3>
+        <p class="process-step-desc">We do the work. Sessions, accountability, adjustments along the way — and real, measurable progress toward what matters most.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-left reveal">
+      <p class="contact-eyebrow">Get In Touch</p>
+      <h2 class="contact-title">Ready to<br/><em>get started?</em></h2>
+      <p class="contact-desc">
+        Reach out and let's have a conversation. No pressure, no pitch — just an honest discussion about what you're working toward and how I can help.
+      </p>
+    </div>
+    <div class="contact-right reveal">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="First and last name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">What are you looking for?</label>
+          <textarea class="form-textarea" placeholder="Tell me a bit about your goals or what you're working through..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-copy">© 2026 Nick [Lastname]. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Form submit handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = '#9E8B7A';
+      btn.disabled = true;
+    }
+  </script>
+
+</body>
+</html>
