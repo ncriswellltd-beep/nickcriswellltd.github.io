@@ -1,0 +1,71 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Hedge Fund Stock Screener & Portfolio Tracker — Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+# 20 diversified tickers across major sectors (edit freely)
+watchlist:
+  # Technology
+  - AAPL
+  - MSFT
+  - NVDA
+  - GOOGL
+  - META
+  # Consumer Discretionary / E-commerce
+  - AMZN
+  - TSLA
+  # Financials
+  - JPM
+  - BAC
+  - V
+  - MA
+  # Healthcare
+  - JNJ
+  - UNH
+  - ABBV
+  - MRK
+  # Energy
+  - XOM
+  - CVX
+  # Consumer Staples
+  - PG
+  # Industrials
+  - HD
+  # Conglomerates
+  - BRK-B
+
+# ─── Signal Thresholds ───────────────────────────────────────────────────────
+thresholds:
+  buy_signal: 65      # composite score ≥ this → BUY signal
+  sell_signal: 35     # composite score ≤ this → SELL signal
+
+# ─── Factor Weights (must sum to 1.0) ────────────────────────────────────────
+weights:
+  momentum: 0.30
+  value:    0.25
+  quality:  0.25
+  growth:   0.20
+
+# ─── Portfolio Positions ─────────────────────────────────────────────────────
+# Format: TICKER: {shares: N, avg_cost: X.XX}
+portfolio:
+  AAPL:
+    shares: 10
+    avg_cost: 155.00
+  MSFT:
+    shares: 5
+    avg_cost: 310.00
+  NVDA:
+    shares: 8
+    avg_cost: 480.00
+  JPM:
+    shares: 12
+    avg_cost: 175.00
+  XOM:
+    shares: 15
+    avg_cost: 105.00
+
+# ─── General Settings ────────────────────────────────────────────────────────
+settings:
+  top_n: 10             # number of top stocks shown in screener results
+  export_csv: true      # export screener + portfolio results to CSV
+  data_period: "2y"     # yfinance history period (1y, 2y, 5y)
